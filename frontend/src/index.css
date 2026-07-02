@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: local('JetBrains Mono');
+}
+
+:root {
+  /* Named palette -- tactical-HUD direction grounded in RTS strategy-overview screens */
+  --void: #0a0e14;          /* page background -- near-black blue, like a dark map */
+  --panel: #131a24;         /* raised surface -- cards, panels */
+  --panel-raised: #1a2330;  /* hover/active surface state */
+  --steel: #2a3441;         /* borders, dividers */
+  --steel-bright: #3d4d61;  /* hover borders */
+  --text-primary: #d4dde6;  /* cool white-blue body text */
+  --text-dim: #6b7888;      /* secondary/muted text */
+  --alert-amber: #f0a830;   /* conflict warnings -- in-game alert convention */
+  --alert-amber-bg: rgba(240, 168, 48, 0.12);
+  --signal-cyan: #4dd9e8;   /* current/active/correct state */
+  --signal-cyan-bg: rgba(77, 217, 232, 0.1);
+  --signal-cyan-dim: rgba(77, 217, 232, 0.4);
+  --danger: #e85d5d;        /* errors */
+
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: var(--text-primary);
+  background: var(--void);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(77, 217, 232, 0.06), transparent),
+    var(--void);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.font-mono-hud {
+  font-family: 'JetBrains Mono', ui-monospace, 'SF Mono', Consolas, monospace;
+}
+
+/* Subtle scanline texture for panels -- nods to tactical-display aesthetics
+   without being a literal "cyberpunk" cliche. Very low opacity, restrained. */
+.hud-panel {
+  background: var(--panel);
+  border: 1px solid var(--steel);
+  position: relative;
+}
+
+.hud-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.012) 0px,
+    rgba(255, 255, 255, 0.012) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  pointer-events: none;
+}
+
+@keyframes pulse-amber {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(240, 168, 48, 0.4); }
+  50% { box-shadow: 0 0 0 6px rgba(240, 168, 48, 0); }
+}
+
+.pulse-alert {
+  animation: pulse-amber 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse-alert {
+    animation: none;
+  }
+}
+
+::selection {
+  background: var(--signal-cyan-dim);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--void);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--steel);
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--steel-bright);
+}

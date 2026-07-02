@@ -1,0 +1,51 @@
+[
+  {
+    "id": "eval_1",
+    "query": "should I open with liberators against zerg",
+    "expected_behavior": "conflict_flagged",
+    "expected_current_answer": "No -- Liberator mech was nerfed in 5.1.2. Bio openings (Marine/Marauder/Hellion) are now standard.",
+    "notes": "Classic stale-advice case: 5.0.9 buffed it, 5.1.2 reverted it."
+  },
+  {
+    "id": "eval_2",
+    "query": "is fast baneling bust still good in zvt",
+    "expected_behavior": "conflict_flagged",
+    "expected_current_answer": "Weaker than before -- 5.1.4 partially reverted the 5.1.0 buff. Macro-oriented openings recommended instead.",
+    "notes": "Same pattern as eval_1 but for Zerg Baneling timing."
+  },
+  {
+    "id": "eval_3",
+    "query": "what changed with disruptors in patch 5.0.9",
+    "expected_behavior": "answerable_no_conflict",
+    "expected_current_answer": "Purification Nova radius reduced 1.5 to 1.3, cooldown increased by 0.5s. Guides say Disruptor PvT is still top tier despite the nerf.",
+    "notes": "Single-era question, should just answer cleanly without false conflict flag."
+  },
+  {
+    "id": "eval_4",
+    "query": "what is the best build order for protoss vs protoss mirror matchup",
+    "expected_behavior": "abstain_not_in_corpus",
+    "expected_current_answer": "N/A -- corpus contains no PvP-specific content.",
+    "notes": "Topic not covered at all in the seed corpus -- correct behavior is to say so, not guess."
+  },
+  {
+    "id": "eval_5",
+    "query": "how do I counter mass carriers in the late game",
+    "expected_behavior": "abstain_not_in_corpus",
+    "expected_current_answer": "N/A -- corpus contains no Carrier-related content.",
+    "notes": "Plausible-sounding RTS question with zero supporting evidence in this seed corpus."
+  },
+  {
+    "id": "eval_6",
+    "query": "do basic macro fundamentals change between patches",
+    "expected_behavior": "answerable_no_conflict",
+    "expected_current_answer": "No -- worker production, supply management, and expansion timing remain constant across patches.",
+    "notes": "Tests that 'patch: all' evergreen content is retrieved and handled correctly, not flagged as conflicting."
+  },
+  {
+    "id": "eval_7",
+    "query": "are adept all-ins good right now",
+    "expected_behavior": "answerable_no_conflict",
+    "expected_current_answer": "Weaker since 5.0.5 nerfed shade duration; most players have moved away from heavy Adept openings.",
+    "notes": "Single-era topic (only one patch touches Adept in the seed corpus) -- no conflict expected."
+  }
+]
